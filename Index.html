@@ -1,0 +1,149 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html>
+<head>
+<title>Black Blue Neon Calculator</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:black;
+font-family:Arial;
+}
+
+/* calculator box */
+
+.calculator{
+background:#050505;
+padding:25px;
+border-radius:15px;
+box-shadow:0 0 25px #0099ff;
+}
+
+/* display */
+
+#display{
+width:240px;
+height:55px;
+font-size:22px;
+text-align:right;
+padding:10px;
+margin-bottom:15px;
+border:none;
+border-radius:10px;
+outline:none;
+background:#000;
+color:#00aaff;
+box-shadow:0 0 10px #0099ff inset;
+}
+
+/* buttons */
+
+button{
+width:50px;
+height:50px;
+margin:6px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#000;
+color:#00aaff;
+cursor:pointer;
+box-shadow:0 0 10px #0099ff;
+transition:0.2s;
+}
+
+button:hover{
+box-shadow:0 0 20px #0099ff,0 0 40px #0099ff;
+}
+
+/* operators */
+
+.operator{
+background:#001a33;
+color:#33bbff;
+}
+
+/* equal */
+
+.equal{
+background:#0099ff;
+color:black;
+box-shadow:0 0 20px #0099ff;
+}
+
+/* clear */
+
+.clear{
+width:225px;
+background:#001a33;
+color:#00aaff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+<input type="text" id="display">
+
+<br>
+
+<button onclick="press('7')">7</button>
+<button onclick="press('8')">8</button>
+<button onclick="press('9')">9</button>
+<button class="operator" onclick="press('/')">÷</button>
+
+<br>
+
+<button onclick="press('4')">4</button>
+<button onclick="press('5')">5</button>
+<button onclick="press('6')">6</button>
+<button class="operator" onclick="press('*')">×</button>
+
+<br>
+
+<button onclick="press('1')">1</button>
+<button onclick="press('2')">2</button>
+<button onclick="press('3')">3</button>
+<button class="operator" onclick="press('-')">-</button>
+
+<br>
+
+<button onclick="press('0')">0</button>
+<button onclick="press('.')">.</button>
+<button class="equal" onclick="calculate()">=</button>
+<button class="operator" onclick="press('+')">+</button>
+
+<br>
+
+<button class="clear" onclick="clearDisplay()">CLEAR</button>
+
+</div>
+
+<script>
+
+function press(num){
+document.getElementById("display").value += num;
+}
+
+function calculate(){
+let result = eval(document.getElementById("display").value);
+document.getElementById("display").value = result;
+}
+
+function clearDisplay(){
+document.getElementById("display").value = "";
+}
+
+</script>
+
+</body>
+</html>
